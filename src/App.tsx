@@ -384,14 +384,6 @@ export default function App() {
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 9, color: "#8a8480", marginTop: 5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pathDisplay}</div>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 9, color: "rgba(255,120,80,.7)", marginTop: 3 }}>{timeDisplay}</div>
           </div>
-          {/* Anthropic pill */}
-          <div style={{
-            display: "flex", alignItems: "center", gap: 8, padding: "5px 16px", borderRadius: 20,
-            background: "linear-gradient(180deg,#26262b,#131316)", border: "1px solid rgba(255,255,255,.08)",
-            boxShadow: "inset 0 1px 1px rgba(255,255,255,.2)",
-          }}>
-            <span style={{ fontFamily: "'Cinzel',serif", fontSize: 12, letterSpacing: 4, color: "#d8d0c8" }}>ANTHROPIC</span>
-          </div>
         </div>
 
         {/* SMALL LEFT GAUGE — Turns */}
