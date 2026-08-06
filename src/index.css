@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Parisienne&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --hot: oklch(0.74 0.21 42);
+  --ember: oklch(0.63 0.2 30);
+  --g: oklch(0.75 0.16 150);
+  --a: oklch(0.8 0.15 85);
+  --r: oklch(0.63 0.24 27);
+  --mark: rgba(255,236,228,0.9);
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: #050506;
+  height: 100%;
+}
+
+* { box-sizing: border-box; }
+::selection { background: oklch(0.6 0.2 30 / .4); }
+
+@keyframes livepulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px 1px var(--r); }
+  50% { opacity: .35; box-shadow: 0 0 2px 0 var(--r); }
+}
+
+@keyframes flick {
+  0%, 100% { opacity: .9; }
+  48% { opacity: .82; }
+  50% { opacity: .98; }
+  52% { opacity: .86; }
+}
+
+.tk {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,120,80,.35) transparent;
+}
+.tk::-webkit-scrollbar { height: 8px; }
+.tk::-webkit-scrollbar-thumb { background: rgba(255,120,80,.35); border-radius: 4px; }
+.tk::-webkit-scrollbar-track { background: transparent; }

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Parisienne&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#050506;}
+  *{box-sizing:border-box;}
+  ::selection{background:oklch(0.6 0.2 30 / .4);}
+  a{color:oklch(0.72 0.16 40);text-decoration:none;}
+  a:hover{color:oklch(0.82 0.16 55);}
+  :root{
+    --hot:oklch(0.74 0.21 42);
+    --ember:oklch(0.63 0.2 30);
+    --g:oklch(0.75 0.16 150);
+    --a:oklch(0.8 0.15 85);
+    --r:oklch(0.63 0.24 27);
+    --mark:rgba(255,236,228,0.9);
+  }
+  @keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 8px 1px var(--r);}50%{opacity:.35;box-shadow:0 0 2px 0 var(--r);}}
+  @keyframes flick{0%,100%{opacity:.9;}48%{opacity:.82;}50%{opacity:.98;}52%{opacity:.86;}}
+  .tk{scrollbar-width:thin;scrollbar-color:rgba(255,120,80,.35) transparent;}
+  .tk::-webkit-scrollbar{height:8px;}
+  .tk::-webkit-scrollbar-thumb{background:rgba(255,120,80,.35);border-radius:4px;}
+  .tk::-webkit-scrollbar-track{background:transparent;}
+</style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;font-family:'Rajdhani',sans-serif;color:#e9e4df;padding:22px 18px 30px;background:radial-gradient(125% 95% at 50% 12%, #1a1a1f 0%, #0b0b0d 55%, #050506 100%),repeating-linear-gradient(45deg, rgba(255,255,255,0.016) 0 2px, transparent 2px 5px),repeating-linear-gradient(-45deg, rgba(255,255,255,0.016) 0 2px, transparent 2px 5px);box-shadow:inset 0 0 260px 60px rgba(0,0,0,0.9);">
+
+  <!-- top bar -->
+  <div style="width:100%;max-width:1180px;display:flex;justify-content:space-between;align-items:center;padding:0 6px 14px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:5px;color:#cfc7bf;">CLAUDE&nbsp;CODE</div>
+      <div style="width:1px;height:16px;background:rgba(255,255,255,.15);"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,120,80,.75);">DINAMICA · CLI</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#8a8480;">
+      <span>SESSION MONITOR</span>
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--r);animation:livepulse 1.8s infinite;"></span>
+      <span style="color:#cfc7bf;">LIVE</span>
+    </div>
+  </div>
+
+  <!-- instrument cluster -->
+  <div style="position:relative;width:1180px;height:660px;max-width:100%;flex-shrink:0;">
+
+    <!-- steering wheel hub hint -->
+    <div style="position:absolute;left:50%;bottom:-260px;transform:translateX(-50%);width:820px;height:520px;border-radius:50%;background:radial-gradient(circle at 50% 30%, #202024 0%, #0c0c0e 46%, transparent 60%);box-shadow:0 -20px 60px -20px rgba(0,0,0,.7);"></div>
+
+    <!-- ===================== LEFT BIG GAUGE — SESSIONS ===================== -->
+    <div style="position:absolute;left:34px;top:64px;width:360px;height:360px;">
+      <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,#33333a,#0b0b0d,#43434a,#111114,#2b2b31,#0b0b0d,#33333a);box-shadow:0 22px 44px -14px rgba(0,0,0,.85), inset 0 2px 4px rgba(255,255,255,.28), inset 0 -8px 20px rgba(0,0,0,.7);"></div>
+      <div style="position:absolute;inset:11px;border-radius:50%;background:conic-gradient(from 30deg,#1a1a1e,#4a4a52,#141418,#3a3a42,#1a1a1e);box-shadow:inset 0 2px 3px rgba(255,255,255,.22), inset 0 -3px 6px rgba(0,0,0,.6);"></div>
+      <sc-for list="{{ screwsBig }}" as="s" hint-placeholder-count="12">
+        <div style="position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e6e6e6,#7a7a80 55%,#1d1d21);box-shadow:inset 0 -1px 1px rgba(0,0,0,.6),0 1px 1px rgba(0,0,0,.5);transform:{{ s.transform }};"></div>
+      </sc-for>
+      <div style="position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 50% 34%, oklch(0.56 0.22 26 /.98), oklch(0.34 0.19 24 /.98) 54%, oklch(0.11 0.07 20) 100%);box-shadow:inset 0 0 40px rgba(255,70,40,.35), inset 0 0 90px rgba(0,0,0,.65), 0 0 30px rgba(255,60,30,.14);animation:flick 6s infinite;overflow:hidden;">
+        <div style="position:absolute;left:32%;top:40%;transform:translate(-50%,-50%);width:118px;height:76px;opacity:.4;background-image:radial-gradient(circle,rgba(0,0,0,.8) 2.4px,transparent 3px);background-size:19px 19px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 60%,transparent 72%);mask:radial-gradient(circle,#000 60%,transparent 72%);"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 60% at 50% 6%, rgba(255,255,255,.16), transparent 42%);"></div>
+      </div>
+      <!-- arc -->
+      <div style="position:absolute;inset:0;border-radius:50%;background:{{ sess.arcBg }};-webkit-mask:radial-gradient(circle, transparent 0 127px, #000 128px 137px, transparent 138px);mask:radial-gradient(circle, transparent 0 127px, #000 128px 137px, transparent 138px);filter:drop-shadow(0 0 5px rgba(255,120,80,.5));"></div>
+      <!-- ticks -->
+      <sc-for list="{{ sess.ticks }}" as="t" hint-placeholder-count="13">
+        <div style="position:absolute;left:50%;top:50%;border-radius:2px;box-shadow:0 0 6px rgba(255,120,80,.55);width:{{ t.w }}px;height:{{ t.h }}px;background:{{ t.color }};transform:{{ t.transform }};"></div>
+      </sc-for>
+      <sc-for list="{{ sess.labels }}" as="l" hint-placeholder-count="7">
+        <div style="position:absolute;left:50%;top:50%;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:19px;color:var(--mark);text-shadow:0 0 8px rgba(255,90,50,.6);transform:{{ l.transform }};">{{ l.text }}</div>
+      </sc-for>
+      <!-- dial script + unit -->
+      <div style="position:absolute;left:0;right:0;top:25%;text-align:center;font-family:'Parisienne',cursive;font-size:26px;color:rgba(255,224,214,.82);text-shadow:0 0 10px rgba(255,80,50,.5);">Sessions</div>
+      <div style="position:absolute;left:0;right:0;top:58%;text-align:center;font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:rgba(255,210,200,.55);">ACTIVE&nbsp;·&nbsp;COUNT</div>
+      <!-- digital window -->
+      <div style="position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);text-align:center;">
+        <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:40px;line-height:.9;color:#fff;text-shadow:0 0 14px rgba(255,90,50,.7);">{{ sessCount }}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,190,175,.7);margin-top:2px;">SESSIONS</div>
+      </div>
+      <!-- needle + hub -->
+      <div style="position:absolute;left:50%;top:50%;width:5px;height:126px;transform-origin:50% 100%;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#4a4a4f,#f2f2f2 46%,#fff 50%,#c6c6c6 54%,#3f3f44);box-shadow:0 0 12px rgba(255,120,80,.4);transform:{{ sess.needleTransform }};transition:transform 1.3s cubic-bezier(.2,1,.32,1);"></div>
+      <div style="position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 34%,#efefef,#8c8c92 46%,#26262b 100%);box-shadow:0 3px 7px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.6);"></div>
+      <div style="position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#fff,#555);"></div>
+    </div>
+
+    <!-- ===================== RIGHT BIG GAUGE — CONTEXT ===================== -->
+    <div style="position:absolute;right:34px;top:64px;width:360px;height:360px;">
+      <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,#33333a,#0b0b0d,#43434a,#111114,#2b2b31,#0b0b0d,#33333a);box-shadow:0 22px 44px -14px rgba(0,0,0,.85), inset 0 2px 4px rgba(255,255,255,.28), inset 0 -8px 20px rgba(0,0,0,.7);"></div>
+      <div style="position:absolute;inset:11px;border-radius:50%;background:conic-gradient(from 30deg,#1a1a1e,#4a4a52,#141418,#3a3a42,#1a1a1e);box-shadow:inset 0 2px 3px rgba(255,255,255,.22), inset 0 -3px 6px rgba(0,0,0,.6);"></div>
+      <sc-for list="{{ screwsBig }}" as="s" hint-placeholder-count="12">
+        <div style="position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e6e6e6,#7a7a80 55%,#1d1d21);box-shadow:inset 0 -1px 1px rgba(0,0,0,.6),0 1px 1px rgba(0,0,0,.5);transform:{{ s.transform }};"></div>
+      </sc-for>
+      <div style="position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 50% 34%, oklch(0.56 0.22 26 /.98), oklch(0.34 0.19 24 /.98) 54%, oklch(0.11 0.07 20) 100%);box-shadow:inset 0 0 40px rgba(255,70,40,.35), inset 0 0 90px rgba(0,0,0,.65), 0 0 30px rgba(255,60,30,.14);animation:flick 6.5s infinite;overflow:hidden;">
+        <div style="position:absolute;left:68%;top:40%;transform:translate(-50%,-50%);width:118px;height:76px;opacity:.4;background-image:radial-gradient(circle,rgba(0,0,0,.8) 2.4px,transparent 3px);background-size:19px 19px;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 60%,transparent 72%);mask:radial-gradient(circle,#000 60%,transparent 72%);"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 60% at 50% 6%, rgba(255,255,255,.16), transparent 42%);"></div>
+      </div>
+      <div style="position:absolute;inset:0;border-radius:50%;background:{{ ctx.arcBg }};-webkit-mask:radial-gradient(circle, transparent 0 127px, #000 128px 137px, transparent 138px);mask:radial-gradient(circle, transparent 0 127px, #000 128px 137px, transparent 138px);filter:drop-shadow(0 0 6px rgba(255,120,80,.55));"></div>
+      <sc-for list="{{ ctx.ticks }}" as="t" hint-placeholder-count="21">
+        <div style="position:absolute;left:50%;top:50%;border-radius:2px;box-shadow:0 0 6px rgba(255,120,80,.55);width:{{ t.w }}px;height:{{ t.h }}px;background:{{ t.color }};transform:{{ t.transform }};"></div>
+      </sc-for>
+      <sc-for list="{{ ctx.labels }}" as="l" hint-placeholder-count="11">
+        <div style="position:absolute;left:50%;top:50%;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:17px;color:var(--mark);text-shadow:0 0 8px rgba(255,90,50,.6);transform:{{ l.transform }};">{{ l.text }}</div>
+      </sc-for>
+      <div style="position:absolute;left:0;right:0;top:25%;text-align:center;font-family:'Parisienne',cursive;font-size:26px;color:rgba(255,224,214,.82);text-shadow:0 0 10px rgba(255,80,50,.5);">Context</div>
+      <div style="position:absolute;left:0;right:0;top:58%;text-align:center;font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:rgba(255,210,200,.55);">TOKENS&nbsp;×&nbsp;1000</div>
+      <div style="position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);text-align:center;">
+        <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:34px;line-height:.9;color:#fff;text-shadow:0 0 14px rgba(255,90,50,.7);">{{ ctxUsedLabel }}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;margin-top:3px;color:{{ ctxColor }};">{{ pct }}% · 200K</div>
+      </div>
+      <div style="position:absolute;left:50%;top:50%;width:5px;height:126px;transform-origin:50% 100%;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#4a4a4f,#f2f2f2 46%,#fff 50%,#c6c6c6 54%,#3f3f44);box-shadow:0 0 12px rgba(255,120,80,.4);transform:{{ ctx.needleTransform }};transition:transform 1.3s cubic-bezier(.2,1,.32,1);"></div>
+      <div style="position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 34%,#efefef,#8c8c92 46%,#26262b 100%);box-shadow:0 3px 7px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.6);"></div>
+      <div style="position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#fff,#555);"></div>
+    </div>
+
+    <!-- ===================== CENTER NAMEPLATE ===================== -->
+    <div style="position:absolute;left:50%;top:78px;transform:translateX(-50%);width:250px;height:296px;border-radius:26px;padding:26px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#1c1c20 0%,#0a0a0c 55%,#161619 100%);border:1px solid rgba(255,255,255,.06);box-shadow:0 20px 40px -16px rgba(0,0,0,.85), inset 0 1px 2px rgba(255,255,255,.18), inset 0 0 60px rgba(255,50,30,.05);">
+      <div style="position:absolute;inset:6px;border-radius:20px;border:1px solid rgba(255,255,255,.05);pointer-events:none;"></div>
+      <div style="width:70px;height:5px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,120,80,.6),transparent);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:'Parisienne',cursive;font-size:44px;line-height:.9;color:#f3ede8;text-shadow:0 0 16px rgba(255,80,50,.4);">Claude</div>
+        <div style="font-family:'Parisienne',cursive;font-size:22px;color:rgba(255,220,210,.72);margin-top:2px;">{{ model }}</div>
+      </div>
+      <div style="text-align:center;width:100%;">
+        <div style="font-family:'Rajdhani',sans-serif;font-weight:600;font-size:15px;color:#efe9e3;line-height:1.15;padding:0 4px;text-wrap:pretty;">{{ title }}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#8a8480;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ path }}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,120,80,.7);margin-top:3px;">{{ time }}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:5px 16px;border-radius:20px;background:linear-gradient(180deg,#26262b,#131316);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 1px rgba(255,255,255,.2);">
+        <span style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:4px;color:#d8d0c8;">ANTHROPIC</span>
+      </div>
+    </div>
+
+    <!-- ===================== SMALL LEFT GAUGE — TURNS ===================== -->
+    <div style="position:absolute;left:236px;top:378px;width:194px;height:194px;">
+      <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,#33333a,#0b0b0d,#43434a,#111114,#2b2b31,#0b0b0d,#33333a);box-shadow:0 16px 30px -12px rgba(0,0,0,.85), inset 0 2px 3px rgba(255,255,255,.25), inset 0 -6px 14px rgba(0,0,0,.7);"></div>
+      <sc-for list="{{ screwsSmall }}" as="s" hint-placeholder-count="8">
+        <div style="position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e6e6e6,#7a7a80 55%,#1d1d21);box-shadow:inset 0 -1px 1px rgba(0,0,0,.6);transform:{{ s.transform }};"></div>
+      </sc-for>
+      <div style="position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 34%, oklch(0.56 0.22 26 /.98), oklch(0.33 0.19 24 /.98) 54%, oklch(0.1 0.06 20) 100%);box-shadow:inset 0 0 24px rgba(255,70,40,.35), inset 0 0 50px rgba(0,0,0,.65);animation:flick 7s infinite;overflow:hidden;">
+        <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 60% at 50% 6%, rgba(255,255,255,.15), transparent 42%);"></div>
+      </div>
+      <div style="position:absolute;inset:0;border-radius:50%;background:{{ turns.arcBg }};-webkit-mask:radial-gradient(circle, transparent 0 68px, #000 69px 76px, transparent 77px);mask:radial-gradient(circle, transparent 0 68px, #000 69px 76px, transparent 77px);filter:drop-shadow(0 0 4px rgba(255,120,80,.5));"></div>
+      <sc-for list="{{ turns.ticks }}" as="t" hint-placeholder-count="11">
+        <div style="position:absolute;left:50%;top:50%;border-radius:2px;width:{{ t.w }}px;height:{{ t.h }}px;background:{{ t.color }};box-shadow:0 0 4px rgba(255,120,80,.5);transform:{{ t.transform }};"></div>
+      </sc-for>
+      <sc-for list="{{ turns.labels }}" as="l" hint-placeholder-count="6">
+        <div style="position:absolute;left:50%;top:50%;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:12px;color:var(--mark);text-shadow:0 0 6px rgba(255,90,50,.5);transform:{{ l.transform }};">{{ l.text }}</div>
+      </sc-for>
+      <div style="position:absolute;left:0;right:0;top:30%;text-align:center;font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:rgba(255,210,200,.55);">TURNS</div>
+      <div style="position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);text-align:center;">
+        <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;line-height:.9;color:#fff;text-shadow:0 0 10px rgba(255,90,50,.6);">{{ turnsVal }}</div>
+      </div>
+      <div style="position:absolute;left:50%;top:50%;width:4px;height:66px;transform-origin:50% 100%;border-radius:2px;background:linear-gradient(90deg,#4a4a4f,#f2f2f2 46%,#fff 50%,#c6c6c6 54%,#3f3f44);box-shadow:0 0 8px rgba(255,120,80,.4);transform:{{ turns.needleTransform }};transition:transform 1.2s cubic-bezier(.2,1,.32,1);"></div>
+      <div style="position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 34%,#efefef,#8c8c92 46%,#26262b 100%);box-shadow:0 2px 5px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.6);"></div>
+    </div>
+
+    <!-- ===================== SMALL RIGHT GAUGE — OUTPUT ===================== -->
+    <div style="position:absolute;right:236px;top:378px;width:194px;height:194px;">
+      <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,#33333a,#0b0b0d,#43434a,#111114,#2b2b31,#0b0b0d,#33333a);box-shadow:0 16px 30px -12px rgba(0,0,0,.85), inset 0 2px 3px rgba(255,255,255,.25), inset 0 -6px 14px rgba(0,0,0,.7);"></div>
+      <sc-for list="{{ screwsSmall }}" as="s" hint-placeholder-count="8">
+        <div style="position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e6e6e6,#7a7a80 55%,#1d1d21);box-shadow:inset 0 -1px 1px rgba(0,0,0,.6);transform:{{ s.transform }};"></div>
+      </sc-for>
+      <div style="position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 34%, oklch(0.56 0.22 26 /.98), oklch(0.33 0.19 24 /.98) 54%, oklch(0.1 0.06 20) 100%);box-shadow:inset 0 0 24px rgba(255,70,40,.35), inset 0 0 50px rgba(0,0,0,.65);animation:flick 7.5s infinite;overflow:hidden;">
+        <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 60% at 50% 6%, rgba(255,255,255,.15), transparent 42%);"></div>
+      </div>
+      <div style="position:absolute;inset:0;border-radius:50%;background:{{ out.arcBg }};-webkit-mask:radial-gradient(circle, transparent 0 68px, #000 69px 76px, transparent 77px);mask:radial-gradient(circle, transparent 0 68px, #000 69px 76px, transparent 77px);filter:drop-shadow(0 0 4px rgba(255,120,80,.5));"></div>
+      <sc-for list="{{ out.ticks }}" as="t" hint-placeholder-count="13">
+        <div style="position:absolute;left:50%;top:50%;border-radius:2px;width:{{ t.w }}px;height:{{ t.h }}px;background:{{ t.color }};box-shadow:0 0 4px rgba(255,120,80,.5);transform:{{ t.transform }};"></div>
+      </sc-for>
+      <sc-for list="{{ out.labels }}" as="l" hint-placeholder-count="4">
+        <div style="position:absolute;left:50%;top:50%;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:12px;color:var(--mark);text-shadow:0 0 6px rgba(255,90,50,.5);transform:{{ l.transform }};">{{ l.text }}</div>
+      </sc-for>
+      <div style="position:absolute;left:0;right:0;top:30%;text-align:center;font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:rgba(255,210,200,.55);">OUT&nbsp;·&nbsp;K</div>
+      <div style="position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);text-align:center;">
+        <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:24px;line-height:.9;color:#fff;text-shadow:0 0 10px rgba(255,90,50,.6);">{{ outLabel }}</div>
+      </div>
+      <div style="position:absolute;left:50%;top:50%;width:4px;height:66px;transform-origin:50% 100%;border-radius:2px;background:linear-gradient(90deg,#4a4a4f,#f2f2f2 46%,#fff 50%,#c6c6c6 54%,#3f3f44);box-shadow:0 0 8px rgba(255,120,80,.4);transform:{{ out.needleTransform }};transition:transform 1.2s cubic-bezier(.2,1,.32,1);"></div>
+      <div style="position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 34%,#efefef,#8c8c92 46%,#26262b 100%);box-shadow:0 2px 5px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.6);"></div>
+    </div>
+
+  </div>
+
+  <!-- telemetry strip -->
+  <div style="width:100%;max-width:1180px;display:flex;justify-content:center;gap:0;margin-top:8px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 0;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);">
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.06);">
+      <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:#8a8480;">INPUT TOKENS</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;color:#efe9e3;">{{ inputLabel }}</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.06);">
+      <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:#8a8480;">CACHE READ</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;color:var(--g);text-shadow:0 0 10px rgba(60,220,140,.3);">{{ cacheReadLabel }}</div>
+    </div>
+    <div style="flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.06);">
+      <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:#8a8480;">CACHE WRITTEN</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;color:var(--a);text-shadow:0 0 10px rgba(230,190,60,.3);">{{ cacheWrittenLabel }}</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:#8a8480;">CONTEXT LIMIT</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;color:#efe9e3;">200.0K</div>
+    </div>
+  </div>
+
+  <!-- session ticker -->
+  <div style="width:100%;max-width:1180px;margin-top:16px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:0 2px;">
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:#cfc7bf;">RECENT SESSIONS</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,120,80,.7);">({{ sessCount }})</div>
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(255,120,80,.3),transparent);"></div>
+    </div>
+    <div class="tk" style="display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;">
+      <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="8">
+        <div onClick="{{ s.onSelect }}" style="cursor:pointer;flex:0 0 232px;padding:13px 15px;border-radius:12px;background:{{ s.cardBg }};border:1px solid {{ s.cardBorder }};box-shadow:{{ s.cardShadow }};transition:all .2s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <div style="font-family:'Rajdhani',sans-serif;font-weight:600;font-size:14px;color:#efe9e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ s.title }}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#8a8480;white-space:nowrap;">{{ s.time }}</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#77716c;margin:5px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ s.path }}</div>
+          <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;">
+            <div style="height:100%;width:{{ s.pct }}%;border-radius:3px;background:{{ s.barColor }};box-shadow:0 0 8px {{ s.barColor }};"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8a8480;">
+            <span>{{ s.ctxK }} · {{ s.pct }}%</span>
+            <span>{{ s.turns }}t · {{ s.outK }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { selectedId: 1, ready: false };
+
+  componentDidMount() {
+    setTimeout(() => this.setState({ ready: true }), 160);
+  }
+
+  fmt(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+    return '' + n;
+  }
+
+  status(pct) {
+    if (pct < 50) return 'oklch(0.75 0.16 150)';
+    if (pct < 80) return 'oklch(0.8 0.15 85)';
+    return 'oklch(0.63 0.24 27)';
+  }
+
+  screws(count, radius) {
+    const a = [];
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * 360;
+      a.push({ transform: `translate(-50%,-50%) rotate(${ang}deg) translateY(-${radius}px)` });
+    }
+    return a;
+  }
+
+  buildTicks(cfg, geo) {
+    const { min, max, minor, label, redline } = cfg;
+    const steps = Math.round((max - min) / minor);
+    const ticks = [], labels = [];
+    for (let i = 0; i <= steps; i++) {
+      const v = min + i * minor;
+      const angle = -135 + ((v - min) / (max - min)) * 270;
+      const isMajor = Math.round(v - min) % label === 0;
+      const len = isMajor ? geo.major : geo.minor;
+      const w = isMajor ? 3 : 1.6;
+      const hot = v >= redline;
+      ticks.push({
+        transform: `translate(-50%,-50%) rotate(${angle}deg) translateY(-${geo.outer - len / 2}px)`,
+        w, h: len,
+        color: hot ? 'var(--hot)' : 'var(--mark)'
+      });
+      if (isMajor) {
+        labels.push({
+          transform: `translate(-50%,-50%) rotate(${angle}deg) translateY(-${geo.labelR}px) rotate(${-angle}deg)`,
+          text: String(v), hot
+        });
+      }
+    }
+    return { ticks, labels };
+  }
+
+  gauge(cfg, value, geo, color) {
+    const frac = Math.max(0, Math.min(1, (value - cfg.min) / (cfg.max - cfg.min)));
+    const angle = -135 + frac * 270;
+    const { ticks, labels } = this.buildTicks(cfg, geo);
+    const fill = (frac * 0.75).toFixed(4);
+    const arcBg = `conic-gradient(from 225deg, ${color} 0turn, ${color} ${fill}turn, rgba(255,255,255,0.05) ${fill}turn, rgba(255,255,255,0.05) 0.75turn, transparent 0.75turn)`;
+    return { ticks, labels, needleTransform: `translate(-50%,-100%) rotate(${angle}deg)`, arcBg };
+  }
+
+  data() {
+    return [
+      { id: 1, title: 'Design Mac desktop app', time: '1h ago', path: '/Users/bigromanov/Code/claude-dash/src', model: 'opus-4-6', turns: 152, out: 126200, ctx: 97300, input: 196, cacheRead: 8900000, cacheWritten: 238600 },
+      { id: 2, title: 'Review repo for binary artifacts', time: '23h ago', path: '/Users/bigromanov/Code/ai/SoftwareDefined', model: 'opus-4-6', turns: 4, out: 2400, ctx: 23300, input: 88, cacheRead: 1200000, cacheWritten: 44200 },
+      { id: 3, title: 'Verify url-monitor-cli examples', time: '1d ago', path: '/Users/bigromanov/Code/ai/SoftwareDefined', model: 'opus-4-6', turns: 162, out: 117300, ctx: 123700, input: 210, cacheRead: 11400000, cacheWritten: 302100 },
+      { id: 4, title: 'Create four versions of flier', time: '1d ago', path: '/Users/bigromanov/Code/ai/SoftwareDefined', model: 'opus-4-6', turns: 55, out: 260900, ctx: 103600, input: 143, cacheRead: 6700000, cacheWritten: 511800 },
+      { id: 5, title: 'Set up and run mutantx suite', time: '1d ago', path: '/Users/bigromanov/Code/ai/mutantx', model: 'opus-4-6', turns: 38, out: 41200, ctx: 61200, input: 120, cacheRead: 3300000, cacheWritten: 98400 },
+      { id: 6, title: 'Refactor auth middleware', time: '2d ago', path: '/Users/bigromanov/Code/api/gateway', model: 'opus-4-6', turns: 74, out: 88700, ctx: 142900, input: 167, cacheRead: 5100000, cacheWritten: 176500 },
+      { id: 7, title: 'Draft launch changelog', time: '2d ago', path: '/Users/bigromanov/Code/site/blog', model: 'sonnet-4-6', turns: 12, out: 9800, ctx: 18400, input: 64, cacheRead: 820000, cacheWritten: 31200 },
+      { id: 8, title: 'Profile render hot path', time: '3d ago', path: '/Users/bigromanov/Code/game/engine', model: 'opus-4-6', turns: 201, out: 154600, ctx: 181200, input: 230, cacheRead: 14800000, cacheWritten: 402700 }
+    ];
+  }
+
+  renderVals() {
+    const ready = this.state.ready;
+    const sessions = this.data();
+    const sel = sessions.find(s => s.id === this.state.selectedId) || sessions[0];
+
+    const bigGeo = { outer: 150, major: 16, minor: 9, labelR: 118 };
+    const smallGeo = { outer: 78, major: 12, minor: 7, labelR: 58 };
+
+    const sessCfg = { min: 0, max: 12, minor: 1, label: 2, redline: 10 };
+    const ctxCfg = { min: 0, max: 200, minor: 10, label: 20, redline: 160 };
+    const turnsCfg = { min: 0, max: 250, minor: 25, label: 50, redline: 200 };
+    const outCfg = { min: 0, max: 300, minor: 25, label: 100, redline: 250 };
+
+    const pct = Math.round((sel.ctx / 200000) * 100);
+    const ctxColor = this.status(pct);
+
+    const sessCards = sessions.map(s => {
+      const p = Math.round((s.ctx / 200000) * 100);
+      const c = this.status(p);
+      const active = s.id === this.state.selectedId;
+      return {
+        ...s,
+        pct: p,
+        barColor: c,
+        ctxK: this.fmt(s.ctx),
+        outK: this.fmt(s.out) + ' out',
+        onSelect: () => this.setState({ selectedId: s.id }),
+        cardBg: active ? 'linear-gradient(160deg,#241416,#120b0c)' : 'linear-gradient(160deg,#161619,#0d0d0f)',
+        cardBorder: active ? 'oklch(0.6 0.22 30 / .9)' : 'rgba(255,255,255,.07)',
+        cardShadow: active ? '0 0 22px -4px oklch(0.6 0.22 30 / .55), inset 0 1px 1px rgba(255,255,255,.06)' : '0 6px 14px -8px rgba(0,0,0,.7)'
+      };
+    });
+
+    return {
+      sessions: sessCards,
+      sessCount: sessions.length,
+      sess: this.gauge(sessCfg, ready ? sessions.length : 0, bigGeo, 'oklch(0.7 0.2 40)'),
+      ctx: this.gauge(ctxCfg, ready ? sel.ctx / 1000 : 0, bigGeo, ctxColor),
+      turns: this.gauge(turnsCfg, ready ? sel.turns : 0, smallGeo, 'oklch(0.63 0.2 30)'),
+      out: this.gauge(outCfg, ready ? sel.out / 1000 : 0, smallGeo, 'oklch(0.63 0.2 30)'),
+      screwsBig: this.screws(12, 168),
+      screwsSmall: this.screws(9, 88),
+      pct,
+      ctxColor,
+      ctxUsedLabel: this.fmt(sel.ctx),
+      outLabel: this.fmt(sel.out),
+      turnsVal: sel.turns,
+      inputLabel: this.fmt(sel.input),
+      cacheReadLabel: this.fmt(sel.cacheRead),
+      cacheWrittenLabel: this.fmt(sel.cacheWritten),
+      model: sel.model,
+      path: sel.path,
+      title: sel.title,
+      time: sel.time
+    };
+  }
+}
+</script>
+</body>
+</html>

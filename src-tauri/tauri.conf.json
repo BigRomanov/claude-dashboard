@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicedoc/tauri/v2/schemas/config.schema.json",
+  "productName": "Claude Dash",
+  "version": "0.1.0",
+  "identifier": "studio.edge3.claude-dash",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Claude Dash",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 1240,
+        "minHeight": 820,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {}
+}
